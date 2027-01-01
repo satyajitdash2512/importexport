@@ -1,0 +1,163 @@
+{
+  "sources": [
+    "apps/api/src",
+    "apps/web/src"
+  ],
+  "maxLines": 500,
+  "rules": [
+    {
+      "name": "api db layer stands alone",
+      "from": [
+        "apps/api/src/db/"
+      ],
+      "allow": [
+        "apps/api/src/db/"
+      ]
+    },
+    {
+      "name": "api auth depends only on db settings",
+      "from": [
+        "apps/api/src/auth/"
+      ],
+      "allow": [
+        "apps/api/src/auth/",
+        "apps/api/src/db/env.ts"
+      ]
+    },
+    {
+      "name": "api domain engines are pure",
+      "from": [
+        "apps/api/src/engines.ts",
+        "apps/api/src/types.ts"
+      ],
+      "allow": [
+        "apps/api/src/engines.ts",
+        "apps/api/src/types.ts"
+      ]
+    },
+    {
+      "name": "api entry point and scripts are never imported",
+      "from": [
+        "apps/api/src/"
+      ],
+      "deny": [
+        "apps/api/src/index.ts",
+        "apps/api/src/scripts/"
+      ]
+    },
+    {
+      "name": "api repositories do not reach the http routing layer",
+      "from": [
+        "apps/api/src/repos/"
+      ],
+      "deny": [
+        "apps/api/src/http/crud.ts"
+      ]
+    },
+    {
+      "name": "web features are independent",
+      "isolate": "apps/web/src/features/"
+    },
+    {
+      "name": "web shared code does not depend on features, layouts or routes",
+      "from": [
+        "apps/web/src/components/",
+        "apps/web/src/config/",
+        "apps/web/src/context/",
+        "apps/web/src/lib/",
+        "apps/web/src/utils/"
+      ],
+      "deny": [
+        "apps/web/src/features/",
+        "apps/web/src/layouts/",
+        "apps/web/src/routes/"
+      ]
+    },
+    {
+      "name": "api and web never import each other",
+      "from": [
+        "apps/web/src/"
+      ],
+      "deny": [
+        "apps/api/"
+      ]
+    },
+    {
+      "name": "web and api never import each other",
+      "from": [
+        "apps/api/src/"
+      ],
+      "deny": [
+        "apps/web/"
+      ]
+    }
+  ],
+  "knownViolations": [
+    {
+      "rule": "web features are independent",
+      "from": "apps/web/src/features/generic/components/GenericScreen.tsx",
+      "to": "apps/web/src/features/accounting/components/CrudForm.tsx",
+      "reason": "The generic screen reuses the accounting form; it belongs in shared components."
+    },
+    {
+      "rule": "web features are independent",
+      "from": "apps/web/src/features/generic/components/GenericScreen.tsx",
+      "to": "apps/web/src/features/accounting/components/LinesEditor.tsx",
+      "reason": "The generic screen reuses the accounting lines editor; it belongs in shared components."
+    },
+    {
+      "rule": "web shared code does not depend on features, layouts or routes",
+      "from": "apps/web/src/context/AuthContext.tsx",
+      "to": "apps/web/src/features/auth/utils/session.ts",
+      "reason": "Session storage is shared by the API client and auth context; it belongs in lib."
+    },
+    {
+      "rule": "web shared code does not depend on features, layouts or routes",
+      "from": "apps/web/src/lib/api.ts",
+      "to": "apps/web/src/features/auth/utils/session.ts",
+      "reason": "Session storage is shared by the API client and auth context; it belongs in lib."
+    },
+    {
+      "rule": "web shared code does not depend on features, layouts or routes",
+      "from": "apps/web/src/lib/crud.ts",
+      "to": "apps/web/src/features/auth/utils/session.ts",
+      "reason": "Session storage is shared by the API client and auth context; it belongs in lib."
+    },
+    {
+      "rule": "file length",
+      "from": "apps/api/src/scripts/seed.ts",
+      "lines": 850,
+      "reason": "Demo seed loader for the control and tenant databases in one script."
+    },
+    {
+      "rule": "file length",
+      "from": "apps/api/src/seed.ts",
+      "lines": 658,
+      "reason": "Demo records shared by the seed script and tenant provisioning."
+    },
+    {
+      "rule": "file length",
+      "from": "apps/web/src/config/screenRegistry.ts",
+      "lines": 2095,
+      "reason": "Column and screen definitions for every generic screen in one registry."
+    },
+    {
+      "rule": "file length",
+      "from": "apps/web/src/config/crudRegistry.ts",
+      "lines": 583,
+      "reason": "Field specs for every generic CRUD form in one registry."
+    },
+    {
+      "rule": "file length",
+      "from": "apps/web/src/features/accounting/components/AccountingScreens.tsx",
+      "lines": 780,
+      "reason": "Seven accounting screens in one file."
+    },
+    {
+      "rule": "file length",
+      "from": "apps/web/src/features/accounting/components/VoucherEntry.tsx",
+      "lines": 551,
+      "reason": "Voucher entry and voucher detail screens in one file."
+    }
+  ]
+}
