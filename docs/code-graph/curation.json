@@ -1,0 +1,120 @@
+{
+  "title": "HB Trade import and export",
+  "summary": "An npm workspace with two apps. apps/api is an Express and TypeScript API over MySQL 8 with raw SQL through mysql2: a control database holds tenants, users and RBAC, and each business has its own tenant database, picked per request from the access token. apps/web is a React 18, MUI and TanStack Query front end built with Vite that talks to the API over /api. Structure is read from relative imports; packages are the npm packages each file imports.",
+  "modules": [
+    {
+      "id": "api entry",
+      "name": "API entry point",
+      "paths": ["apps/api/src/index.ts"],
+      "purpose": "Express app: middleware, every REST route with the permission it needs, error mapping, and the server start, which is skipped when HB_TEST is set so tests can bind their own port.",
+      "notes": ["Nothing imports it except the tests; the architecture check keeps it that way."]
+    },
+    {
+      "id": "api auth",
+      "name": "API authentication",
+      "paths": ["apps/api/src/auth/"],
+      "purpose": "JWT access and refresh tokens, password hashing, and the RBAC model: roles, permissions and segregation-of-duties rules that the seed writes and the API enforces."
+    },
+    {
+      "id": "api db",
+      "name": "API database access",
+      "paths": ["apps/api/src/db/"],
+      "purpose": "Configuration from environment variables, the control pool and lazily opened per-tenant pools routed through AsyncLocalStorage, the query and transaction helpers, and the SQL migration runner.",
+      "notes": ["Business queries must go through the helpers in pool.ts, which pick the active tenant's pool; opening a mysql2 connection directly skips tenant routing."]
+    },
+    {
+      "id": "api http",
+      "name": "API request handling",
+      "paths": ["apps/api/src/http/"],
+      "purpose": "Request context (token check, tenant routing, entity scope, permission checks, HttpError) and the generic CRUD router that serves list, get, create, update and delete for every single-table resource.",
+      "notes": ["Repositories import context.ts for the entity scope and HttpError, and crud.ts imports the audit repository, so http and repos depend on each other at module level without a file cycle."]
+    },
+    {
+      "id": "api repos",
+      "name": "API repositories",
+      "paths": ["apps/api/src/repos/"],
+      "purpose": "SQL repositories: reads shaped for the front end, accounting and the trial balance, the transactional voucher posting path, multi-row document writes, the append-only audit trail, periods, user and tenant administration in the control database, simulated external gateways, and HTML reports."
+    },
+    {
+      "id": "api domain",
+      "name": "API domain engines",
+      "paths": ["apps/api/src/engines.ts", "apps/api/src/types.ts"],
+      "purpose": "Pure business engines (duty cascade, cost allocation, obligation projection, declaration validation, posting preview) over the shared domain types; no database access."
+    },
+    {
+      "id": "api demo data",
+      "name": "API demo data",
+      "paths": ["apps/api/src/seed.ts", "apps/api/src/tenants.ts"],
+      "purpose": "Demo records computed with the engines, and the fixed list of demo tenants with their databases, shared by the seed script, the migrator script and tenant provisioning."
+    },
+    {
+      "id": "api scripts",
+      "name": "API scripts",
+      "paths": ["apps/api/src/scripts/"],
+      "purpose": "Command-line tools run through npm scripts: migrations, the demo seed, a high-volume data generator and a read-path benchmark."
+    },
+    {
+      "id": "web app",
+      "name": "Web app shell",
+      "paths": ["apps/web/src/main.tsx", "apps/web/src/App.tsx", "apps/web/src/routes/", "apps/web/src/layouts/"],
+      "purpose": "Bootstrap (query client, theme, auth provider), the route table that maps every screen, and the app shell with navigation."
+    },
+    {
+      "id": "web config",
+      "name": "Web configuration",
+      "paths": ["apps/web/src/config/"],
+      "purpose": "The navigation tree, the generic screen definitions and the CRUD form field specs that drive most screens.",
+      "notes": ["crudRegistry.ts mirrors the writable columns in apps/api/src/http/crud.ts; change both together."]
+    },
+    {
+      "id": "web context",
+      "name": "Web theme and auth context",
+      "paths": ["apps/web/src/context/"],
+      "purpose": "Design tokens, the MUI theme built from them, and the React auth context."
+    },
+    {
+      "id": "web shared",
+      "name": "Web shared code",
+      "paths": ["apps/web/src/components/", "apps/web/src/lib/", "apps/web/src/utils/"],
+      "purpose": "UI primitives and data tables (client-side and server-paged), the API and CRUD fetch clients, and formatting helpers.",
+      "notes": ["The fetch clients import the session store from features/auth; moving it into lib would clear three known architecture violations."]
+    },
+    {
+      "id": "web auth",
+      "name": "Web sign-in",
+      "paths": ["apps/web/src/features/auth/"],
+      "purpose": "The login screen and the session store shared by the fetch layer and the auth context."
+    },
+    {
+      "id": "web accounting",
+      "name": "Web accounting screens",
+      "paths": ["apps/web/src/features/accounting/"],
+      "purpose": "Accounting screens (trial balance, close checklist, reconciliation, compliance, bank presentation, screening, landed cost sheet, voucher entry and detail) and the CRUD form and lines editor."
+    },
+    {
+      "id": "web trade",
+      "name": "Web trade screens",
+      "paths": ["apps/web/src/features/trade/"],
+      "purpose": "Trade screens: shipment 360, declaration workbench and obligation ledger."
+    },
+    {
+      "id": "web admin",
+      "name": "Web admin screens",
+      "paths": ["apps/web/src/features/admin/"],
+      "purpose": "Administration screens: users, tenants, periods, integrations and the audit log."
+    },
+    {
+      "id": "web cockpit",
+      "name": "Web cockpit",
+      "paths": ["apps/web/src/features/cockpit/"],
+      "purpose": "The trade cockpit: items needing action today, ranked by severity, each linking to its records."
+    },
+    {
+      "id": "web generic",
+      "name": "Web generic screen",
+      "paths": ["apps/web/src/features/generic/"],
+      "purpose": "One screen that renders any generic screen definition, client-side or server-paged, with CRUD forms where the user may write the resource.",
+      "notes": ["It imports the CRUD form and lines editor from features/accounting; moving them to shared components would clear two known architecture violations."]
+    }
+  ]
+}
