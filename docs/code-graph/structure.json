@@ -1,0 +1,709 @@
+{
+  "sources": [
+    "apps/api/src",
+    "apps/web/src"
+  ],
+  "files": [
+    {
+      "id": "apps/api/src/auth/jwt.ts",
+      "lines": 48,
+      "imports": [
+        "apps/api/src/db/env.ts"
+      ],
+      "packages": [
+        "bcryptjs",
+        "jsonwebtoken"
+      ]
+    },
+    {
+      "id": "apps/api/src/auth/rbac.ts",
+      "lines": 146,
+      "imports": [],
+      "packages": []
+    },
+    {
+      "id": "apps/api/src/db/env.ts",
+      "lines": 51,
+      "imports": [],
+      "packages": []
+    },
+    {
+      "id": "apps/api/src/db/migrator.ts",
+      "lines": 89,
+      "imports": [
+        "apps/api/src/db/env.ts"
+      ],
+      "packages": [
+        "mysql2"
+      ]
+    },
+    {
+      "id": "apps/api/src/db/pool.ts",
+      "lines": 79,
+      "imports": [
+        "apps/api/src/db/pools.ts"
+      ],
+      "packages": [
+        "mysql2"
+      ]
+    },
+    {
+      "id": "apps/api/src/db/pools.ts",
+      "lines": 64,
+      "imports": [
+        "apps/api/src/db/env.ts"
+      ],
+      "packages": [
+        "mysql2"
+      ]
+    },
+    {
+      "id": "apps/api/src/engines.ts",
+      "lines": 424,
+      "imports": [
+        "apps/api/src/types.ts"
+      ],
+      "packages": []
+    },
+    {
+      "id": "apps/api/src/http/context.ts",
+      "lines": 90,
+      "imports": [
+        "apps/api/src/auth/jwt.ts",
+        "apps/api/src/db/pools.ts"
+      ],
+      "packages": [
+        "express"
+      ]
+    },
+    {
+      "id": "apps/api/src/http/crud.ts",
+      "lines": 480,
+      "imports": [
+        "apps/api/src/db/pool.ts",
+        "apps/api/src/http/context.ts",
+        "apps/api/src/repos/audit.ts"
+      ],
+      "packages": [
+        "express"
+      ]
+    },
+    {
+      "id": "apps/api/src/index.ts",
+      "lines": 258,
+      "imports": [
+        "apps/api/src/db/env.ts",
+        "apps/api/src/db/pool.ts",
+        "apps/api/src/db/pools.ts",
+        "apps/api/src/engines.ts",
+        "apps/api/src/http/context.ts",
+        "apps/api/src/http/crud.ts",
+        "apps/api/src/repos/accounting.ts",
+        "apps/api/src/repos/admin.ts",
+        "apps/api/src/repos/audit.ts",
+        "apps/api/src/repos/auth.ts",
+        "apps/api/src/repos/docwrite.ts",
+        "apps/api/src/repos/integrations.ts",
+        "apps/api/src/repos/period.ts",
+        "apps/api/src/repos/posting.ts",
+        "apps/api/src/repos/read.ts",
+        "apps/api/src/repos/reports.ts",
+        "apps/api/src/repos/tenantAdmin.ts"
+      ],
+      "packages": [
+        "cors",
+        "express"
+      ]
+    },
+    {
+      "id": "apps/api/src/repos/accounting.ts",
+      "lines": 278,
+      "imports": [
+        "apps/api/src/db/env.ts",
+        "apps/api/src/db/pool.ts",
+        "apps/api/src/engines.ts",
+        "apps/api/src/repos/ext.ts",
+        "apps/api/src/types.ts"
+      ],
+      "packages": []
+    },
+    {
+      "id": "apps/api/src/repos/admin.ts",
+      "lines": 133,
+      "imports": [
+        "apps/api/src/auth/jwt.ts",
+        "apps/api/src/db/pool.ts",
+        "apps/api/src/http/context.ts"
+      ],
+      "packages": []
+    },
+    {
+      "id": "apps/api/src/repos/audit.ts",
+      "lines": 37,
+      "imports": [
+        "apps/api/src/db/pool.ts"
+      ],
+      "packages": []
+    },
+    {
+      "id": "apps/api/src/repos/auth.ts",
+      "lines": 82,
+      "imports": [
+        "apps/api/src/auth/jwt.ts",
+        "apps/api/src/db/env.ts",
+        "apps/api/src/db/pool.ts",
+        "apps/api/src/http/context.ts"
+      ],
+      "packages": []
+    },
+    {
+      "id": "apps/api/src/repos/docwrite.ts",
+      "lines": 142,
+      "imports": [
+        "apps/api/src/db/pool.ts",
+        "apps/api/src/http/context.ts",
+        "apps/api/src/repos/ext.ts"
+      ],
+      "packages": []
+    },
+    {
+      "id": "apps/api/src/repos/ext.ts",
+      "lines": 27,
+      "imports": [],
+      "packages": []
+    },
+    {
+      "id": "apps/api/src/repos/integrations.ts",
+      "lines": 92,
+      "imports": [
+        "apps/api/src/db/pool.ts",
+        "apps/api/src/http/context.ts",
+        "apps/api/src/repos/audit.ts"
+      ],
+      "packages": []
+    },
+    {
+      "id": "apps/api/src/repos/period.ts",
+      "lines": 24,
+      "imports": [
+        "apps/api/src/db/pool.ts",
+        "apps/api/src/http/context.ts",
+        "apps/api/src/repos/audit.ts"
+      ],
+      "packages": []
+    },
+    {
+      "id": "apps/api/src/repos/posting.ts",
+      "lines": 152,
+      "imports": [
+        "apps/api/src/db/pool.ts",
+        "apps/api/src/http/context.ts",
+        "apps/api/src/repos/ext.ts"
+      ],
+      "packages": []
+    },
+    {
+      "id": "apps/api/src/repos/read.ts",
+      "lines": 356,
+      "imports": [
+        "apps/api/src/db/pool.ts",
+        "apps/api/src/engines.ts",
+        "apps/api/src/repos/ext.ts",
+        "apps/api/src/types.ts"
+      ],
+      "packages": []
+    },
+    {
+      "id": "apps/api/src/repos/reports.ts",
+      "lines": 87,
+      "imports": [
+        "apps/api/src/db/env.ts",
+        "apps/api/src/db/pool.ts",
+        "apps/api/src/http/context.ts",
+        "apps/api/src/repos/accounting.ts"
+      ],
+      "packages": [
+        "exceljs"
+      ]
+    },
+    {
+      "id": "apps/api/src/repos/tenantAdmin.ts",
+      "lines": 108,
+      "imports": [
+        "apps/api/src/db/env.ts",
+        "apps/api/src/db/migrator.ts",
+        "apps/api/src/db/pool.ts",
+        "apps/api/src/db/pools.ts",
+        "apps/api/src/http/context.ts",
+        "apps/api/src/seed.ts"
+      ],
+      "packages": [
+        "bcryptjs"
+      ]
+    },
+    {
+      "id": "apps/api/src/scripts/bench.ts",
+      "lines": 175,
+      "imports": [
+        "apps/api/src/db/env.ts"
+      ],
+      "packages": [
+        "mysql2"
+      ]
+    },
+    {
+      "id": "apps/api/src/scripts/generate.ts",
+      "lines": 190,
+      "imports": [
+        "apps/api/src/db/env.ts"
+      ],
+      "packages": [
+        "mysql2"
+      ]
+    },
+    {
+      "id": "apps/api/src/scripts/migrate.ts",
+      "lines": 140,
+      "imports": [
+        "apps/api/src/db/env.ts",
+        "apps/api/src/tenants.ts"
+      ],
+      "packages": [
+        "mysql2"
+      ]
+    },
+    {
+      "id": "apps/api/src/scripts/seed.ts",
+      "lines": 850,
+      "imports": [
+        "apps/api/src/auth/rbac.ts",
+        "apps/api/src/db/env.ts",
+        "apps/api/src/db/pool.ts",
+        "apps/api/src/db/pools.ts",
+        "apps/api/src/engines.ts",
+        "apps/api/src/seed.ts",
+        "apps/api/src/tenants.ts"
+      ],
+      "packages": [
+        "bcryptjs"
+      ]
+    },
+    {
+      "id": "apps/api/src/seed.ts",
+      "lines": 658,
+      "imports": [
+        "apps/api/src/engines.ts",
+        "apps/api/src/types.ts"
+      ],
+      "packages": []
+    },
+    {
+      "id": "apps/api/src/tenants.ts",
+      "lines": 16,
+      "imports": [
+        "apps/api/src/db/env.ts"
+      ],
+      "packages": []
+    },
+    {
+      "id": "apps/api/src/types.ts",
+      "lines": 187,
+      "imports": [],
+      "packages": []
+    },
+    {
+      "id": "apps/web/src/App.tsx",
+      "lines": 6,
+      "imports": [
+        "apps/web/src/routes/AppRoutes.tsx"
+      ],
+      "packages": [
+        "react"
+      ]
+    },
+    {
+      "id": "apps/web/src/components/DataTable.tsx",
+      "lines": 119,
+      "imports": [
+        "apps/web/src/components/primitives.tsx",
+        "apps/web/src/context/hostbooksTheme.ts",
+        "apps/web/src/context/tokens.ts"
+      ],
+      "packages": [
+        "@mui/icons-material",
+        "@mui/material",
+        "@mui/x-data-grid",
+        "react"
+      ]
+    },
+    {
+      "id": "apps/web/src/components/ServerDataTable.tsx",
+      "lines": 126,
+      "imports": [
+        "apps/web/src/components/primitives.tsx",
+        "apps/web/src/context/hostbooksTheme.ts",
+        "apps/web/src/context/tokens.ts",
+        "apps/web/src/lib/api.ts"
+      ],
+      "packages": [
+        "@mui/icons-material",
+        "@mui/material",
+        "@mui/x-data-grid",
+        "react"
+      ]
+    },
+    {
+      "id": "apps/web/src/components/primitives.tsx",
+      "lines": 428,
+      "imports": [
+        "apps/web/src/context/tokens.ts",
+        "apps/web/src/utils/format.ts"
+      ],
+      "packages": [
+        "@mui/icons-material",
+        "@mui/material",
+        "react",
+        "react-router-dom"
+      ]
+    },
+    {
+      "id": "apps/web/src/config/crudRegistry.ts",
+      "lines": 583,
+      "imports": [],
+      "packages": []
+    },
+    {
+      "id": "apps/web/src/config/navigation.ts",
+      "lines": 141,
+      "imports": [],
+      "packages": []
+    },
+    {
+      "id": "apps/web/src/config/screenRegistry.ts",
+      "lines": 2095,
+      "imports": [
+        "apps/web/src/components/primitives.tsx"
+      ],
+      "packages": []
+    },
+    {
+      "id": "apps/web/src/context/AuthContext.tsx",
+      "lines": 30,
+      "imports": [
+        "apps/web/src/features/auth/utils/session.ts",
+        "apps/web/src/lib/api.ts"
+      ],
+      "packages": [
+        "react"
+      ]
+    },
+    {
+      "id": "apps/web/src/context/hostbooksTheme.ts",
+      "lines": 213,
+      "imports": [
+        "apps/web/src/context/tokens.ts"
+      ],
+      "packages": [
+        "@mui/material"
+      ]
+    },
+    {
+      "id": "apps/web/src/context/tokens.ts",
+      "lines": 122,
+      "imports": [],
+      "packages": []
+    },
+    {
+      "id": "apps/web/src/features/accounting/components/AccountingScreens.tsx",
+      "lines": 780,
+      "imports": [
+        "apps/web/src/components/DataTable.tsx",
+        "apps/web/src/components/primitives.tsx",
+        "apps/web/src/context/tokens.ts",
+        "apps/web/src/lib/api.ts",
+        "apps/web/src/lib/crud.ts",
+        "apps/web/src/utils/format.ts"
+      ],
+      "packages": [
+        "@mui/icons-material",
+        "@mui/material",
+        "react",
+        "react-router-dom"
+      ]
+    },
+    {
+      "id": "apps/web/src/features/accounting/components/CrudForm.tsx",
+      "lines": 139,
+      "imports": [
+        "apps/web/src/config/crudRegistry.ts",
+        "apps/web/src/context/tokens.ts",
+        "apps/web/src/lib/api.ts",
+        "apps/web/src/lib/crud.ts"
+      ],
+      "packages": [
+        "@mui/icons-material",
+        "@mui/material",
+        "react"
+      ]
+    },
+    {
+      "id": "apps/web/src/features/accounting/components/LandedCostSheet.tsx",
+      "lines": 345,
+      "imports": [
+        "apps/web/src/components/primitives.tsx",
+        "apps/web/src/context/tokens.ts",
+        "apps/web/src/lib/api.ts",
+        "apps/web/src/utils/format.ts"
+      ],
+      "packages": [
+        "@mui/material",
+        "react",
+        "react-router-dom"
+      ]
+    },
+    {
+      "id": "apps/web/src/features/accounting/components/LinesEditor.tsx",
+      "lines": 125,
+      "imports": [
+        "apps/web/src/config/crudRegistry.ts",
+        "apps/web/src/context/tokens.ts",
+        "apps/web/src/lib/api.ts",
+        "apps/web/src/lib/crud.ts"
+      ],
+      "packages": [
+        "@mui/icons-material",
+        "@mui/material",
+        "react"
+      ]
+    },
+    {
+      "id": "apps/web/src/features/accounting/components/VoucherEntry.tsx",
+      "lines": 551,
+      "imports": [
+        "apps/web/src/components/primitives.tsx",
+        "apps/web/src/context/AuthContext.tsx",
+        "apps/web/src/context/tokens.ts",
+        "apps/web/src/lib/api.ts",
+        "apps/web/src/lib/crud.ts",
+        "apps/web/src/utils/format.ts"
+      ],
+      "packages": [
+        "@mui/icons-material",
+        "@mui/material",
+        "react",
+        "react-router-dom"
+      ]
+    },
+    {
+      "id": "apps/web/src/features/admin/components/Admin.tsx",
+      "lines": 294,
+      "imports": [
+        "apps/web/src/components/DataTable.tsx",
+        "apps/web/src/components/primitives.tsx",
+        "apps/web/src/context/tokens.ts",
+        "apps/web/src/lib/api.ts",
+        "apps/web/src/lib/crud.ts",
+        "apps/web/src/utils/format.ts"
+      ],
+      "packages": [
+        "@mui/icons-material",
+        "@mui/material",
+        "react"
+      ]
+    },
+    {
+      "id": "apps/web/src/features/auth/components/Login.tsx",
+      "lines": 98,
+      "imports": [
+        "apps/web/src/context/AuthContext.tsx",
+        "apps/web/src/context/tokens.ts",
+        "apps/web/src/lib/api.ts"
+      ],
+      "packages": [
+        "@mui/icons-material",
+        "@mui/material",
+        "react"
+      ]
+    },
+    {
+      "id": "apps/web/src/features/auth/utils/session.ts",
+      "lines": 35,
+      "imports": [],
+      "packages": []
+    },
+    {
+      "id": "apps/web/src/features/cockpit/components/Cockpit.tsx",
+      "lines": 222,
+      "imports": [
+        "apps/web/src/components/primitives.tsx",
+        "apps/web/src/context/tokens.ts",
+        "apps/web/src/lib/api.ts",
+        "apps/web/src/utils/format.ts"
+      ],
+      "packages": [
+        "@mui/material",
+        "react",
+        "react-router-dom",
+        "recharts"
+      ]
+    },
+    {
+      "id": "apps/web/src/features/generic/components/GenericScreen.tsx",
+      "lines": 275,
+      "imports": [
+        "apps/web/src/components/DataTable.tsx",
+        "apps/web/src/components/ServerDataTable.tsx",
+        "apps/web/src/components/primitives.tsx",
+        "apps/web/src/config/crudRegistry.ts",
+        "apps/web/src/config/screenRegistry.ts",
+        "apps/web/src/context/AuthContext.tsx",
+        "apps/web/src/context/tokens.ts",
+        "apps/web/src/features/accounting/components/CrudForm.tsx",
+        "apps/web/src/features/accounting/components/LinesEditor.tsx",
+        "apps/web/src/lib/api.ts",
+        "apps/web/src/lib/crud.ts",
+        "apps/web/src/utils/format.ts"
+      ],
+      "packages": [
+        "@mui/icons-material",
+        "@mui/material",
+        "react",
+        "react-router-dom"
+      ]
+    },
+    {
+      "id": "apps/web/src/features/trade/components/DeclarationWorkbench.tsx",
+      "lines": 386,
+      "imports": [
+        "apps/web/src/components/primitives.tsx",
+        "apps/web/src/context/tokens.ts",
+        "apps/web/src/lib/api.ts",
+        "apps/web/src/utils/format.ts"
+      ],
+      "packages": [
+        "@mui/icons-material",
+        "@mui/material",
+        "react",
+        "react-router-dom"
+      ]
+    },
+    {
+      "id": "apps/web/src/features/trade/components/ObligationLedger.tsx",
+      "lines": 255,
+      "imports": [
+        "apps/web/src/components/DataTable.tsx",
+        "apps/web/src/components/primitives.tsx",
+        "apps/web/src/context/tokens.ts",
+        "apps/web/src/lib/api.ts",
+        "apps/web/src/utils/format.ts"
+      ],
+      "packages": [
+        "@mui/icons-material",
+        "@mui/material",
+        "react",
+        "react-router-dom"
+      ]
+    },
+    {
+      "id": "apps/web/src/features/trade/components/Shipment360.tsx",
+      "lines": 490,
+      "imports": [
+        "apps/web/src/components/DataTable.tsx",
+        "apps/web/src/components/primitives.tsx",
+        "apps/web/src/context/tokens.ts",
+        "apps/web/src/lib/api.ts",
+        "apps/web/src/utils/format.ts"
+      ],
+      "packages": [
+        "@mui/icons-material",
+        "@mui/material",
+        "react",
+        "react-router-dom"
+      ]
+    },
+    {
+      "id": "apps/web/src/layouts/AppShell.tsx",
+      "lines": 252,
+      "imports": [
+        "apps/web/src/components/primitives.tsx",
+        "apps/web/src/config/navigation.ts",
+        "apps/web/src/context/AuthContext.tsx",
+        "apps/web/src/context/tokens.ts",
+        "apps/web/src/lib/api.ts"
+      ],
+      "packages": [
+        "@mui/icons-material",
+        "@mui/material",
+        "react",
+        "react-router-dom"
+      ]
+    },
+    {
+      "id": "apps/web/src/lib/api.ts",
+      "lines": 97,
+      "imports": [
+        "apps/web/src/features/auth/utils/session.ts"
+      ],
+      "packages": [
+        "@tanstack/react-query"
+      ]
+    },
+    {
+      "id": "apps/web/src/lib/crud.ts",
+      "lines": 72,
+      "imports": [
+        "apps/web/src/features/auth/utils/session.ts",
+        "apps/web/src/lib/api.ts"
+      ],
+      "packages": []
+    },
+    {
+      "id": "apps/web/src/main.tsx",
+      "lines": 29,
+      "imports": [
+        "apps/web/src/App.tsx",
+        "apps/web/src/context/AuthContext.tsx",
+        "apps/web/src/context/hostbooksTheme.ts"
+      ],
+      "packages": [
+        "@mui/material",
+        "@tanstack/react-query",
+        "react",
+        "react-dom",
+        "react-router-dom"
+      ]
+    },
+    {
+      "id": "apps/web/src/routes/AppRoutes.tsx",
+      "lines": 82,
+      "imports": [
+        "apps/web/src/components/primitives.tsx",
+        "apps/web/src/config/screenRegistry.ts",
+        "apps/web/src/context/AuthContext.tsx",
+        "apps/web/src/features/accounting/components/AccountingScreens.tsx",
+        "apps/web/src/features/accounting/components/LandedCostSheet.tsx",
+        "apps/web/src/features/accounting/components/VoucherEntry.tsx",
+        "apps/web/src/features/admin/components/Admin.tsx",
+        "apps/web/src/features/auth/components/Login.tsx",
+        "apps/web/src/features/cockpit/components/Cockpit.tsx",
+        "apps/web/src/features/generic/components/GenericScreen.tsx",
+        "apps/web/src/features/trade/components/DeclarationWorkbench.tsx",
+        "apps/web/src/features/trade/components/ObligationLedger.tsx",
+        "apps/web/src/features/trade/components/Shipment360.tsx",
+        "apps/web/src/layouts/AppShell.tsx"
+      ],
+      "packages": [
+        "@mui/material",
+        "react",
+        "react-router-dom"
+      ]
+    },
+    {
+      "id": "apps/web/src/utils/format.ts",
+      "lines": 83,
+      "imports": [],
+      "packages": []
+    }
+  ],
+  "cycles": []
+}
