@@ -56,7 +56,7 @@ jobs:
           curl -fsS http://localhost:5173/api/health
 
       - name: API integration tests against the stack's database
-        run: npm test
+        run: npm --workspace @hb/api run test
 
       - name: Logs
         if: failure()
